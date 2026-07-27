@@ -5,12 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <title>West coast downwind run</title>
+    <title>West coast downwind run – Downwind Foiling Run | 7III foildata</title>
     <link rel="stylesheet" href="/foildata/styles.css">
-    <meta name="description" content="Downwind Foiling Run West coast downwind run. Foiling spot with access information, conditions, local contact, videos, distance, start and end coordinates, and GPX Track Download.">
+    <meta name="description" content="West coast downwind run Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://project7iii.com/foildata/map/west-coast-downwind-run">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="7III foildata">
+    <meta property="og:title" content="West coast downwind run – Downwind Foiling Run | 7III foildata">
+    <meta property="og:description" content="West coast downwind run Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <meta property="og:url" content="https://project7iii.com/foildata/map/west-coast-downwind-run">
+    <meta property="og:image" content="https://project7iii.com/foildata/og.png">
+<meta property="og:image:alt" content="7III foildata – foiling spots, routes, gear and tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://project7iii.com/foildata/og.png">
+    <meta name="twitter:title" content="West coast downwind run – Downwind Foiling Run | 7III foildata">
+    <meta name="twitter:description" content="West coast downwind run Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"WebPage","description":"West coast downwind run Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.","isPartOf":{"@type":"WebSite","name":"7III foildata","url":"https:\/\/project7iii.com\/foildata\/"},"name":"West coast downwind run – Downwind Foiling Run | 7III foildata","url":"https:\/\/project7iii.com\/foildata\/map\/west-coast-downwind-run"}</script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favi/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favi/favicon-32x32.png">
@@ -25,8 +38,8 @@
     <div class="container">
             <header>
           <div class="logo">
-            <a href="/foildata">
-                <h1><span class="iii">7III</span> foildata</h1>
+            <a href="/foildata/">
+                <div class="site-title"><span class="iii">7III</span> foildata</div>
             </a>
           </div>
       
@@ -35,7 +48,7 @@
             <li class="nav-item"><a href="/foildata/about">about</a></li>
 <li class="nav-item"><a href="/foildata/parawings">parawings</a></li>
 <li class="nav-item"><a href="/foildata/map/spots">spots</a></li>
-<li class="nav-item"><a href="/foildata/map">map</a></li>
+<li class="nav-item"><a href="/foildata/map/">map</a></li>
 <li class="nav-item"><a href="/foildata/conditions">conditions</a></li>
 <li class="nav-item"><a href="/foildata/safety">safety</a></li>
 
@@ -255,7 +268,7 @@
             }
             
             // Get spot data
-            const spotData = {"distance":19.5,"name":"West coast downwind run","pending":false,"infos":[{"date":"2025-07-28T10:04:48.911Z","tag":"description","votes":1,"spotId":"west-coast-downwind-run","text":"Great dw run on North-east wind and small to no ground swell","id":"west-coast-downwind-run-mdmxyu1b-kwhhw","userName":"Tommy Ftv"}],"country":"ES","kind":"downwind-run","videos":[{"url":"https:\/\/youtube.com\/shorts\/FXpg5nloFKk?si=OKjlXO9cNoscatJh","date":"2025-07-28T10:04:48.912Z","kind":"YouTube"}],"locations":[{"lat":28.71345865531742,"lng":-14.02009835105782},{"lat":28.54313517986712,"lng":-14.066877314511263}],"id":"west-coast-downwind-run"};
+            const spotData = {"distance":19.5,"kind":"downwind-run","country":"ES","infos":[{"tag":"description","date":"2025-07-28T10:04:48.911Z","spotId":"west-coast-downwind-run","text":"Great dw run on North-east wind and small to no ground swell","votes":1,"id":"west-coast-downwind-run-mdmxyu1b-kwhhw","userName":"Tommy Ftv"}],"videos":[{"url":"https:\/\/youtube.com\/shorts\/FXpg5nloFKk?si=OKjlXO9cNoscatJh","kind":"YouTube","date":"2025-07-28T10:04:48.912Z"}],"pending":false,"name":"West coast downwind run","locations":[{"lat":28.71345865531742,"lng":-14.02009835105782},{"lat":28.54313517986712,"lng":-14.066877314511263}],"id":"west-coast-downwind-run"};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -291,12 +304,8 @@
                 } else {
                     // Route with multiple points
                     const points = spotData.locations.map(loc => [loc.lat, loc.lng]);
-                    const turfPoints = spotData.locations.map(loc => [loc.lng, loc.lat]);
-                    const line = turf.lineString(turfPoints);
-                    const curved = turf.bezierSpline(line);
-                    const smoothPoints = curved.geometry.coordinates.map(c => [c[1], c[0]]);
                     // Create a polyline
-                    L.polyline(smoothPoints, {
+                    L.polyline(points, {
                         color: '#E7FF00',
                         weight: 4,
                         opacity: 1.0
@@ -925,3 +934,5 @@ function escapeXml(unsafe) {
   });
 }
         </script>
+    </body>
+    </html>

@@ -5,12 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <title>Alcalá → Las Americas</title>
+    <title>Alcalá → Las Americas – Downwind Foiling Run | 7III foildata</title>
     <link rel="stylesheet" href="/foildata/styles.css">
-    <meta name="description" content="Downwind Foiling Run Alcalá → Las Americas. Foiling spot with access information, conditions, local contact, videos, distance, start and end coordinates, and GPX Track Download.">
+    <meta name="description" content="Alcalá → Las Americas Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://project7iii.com/foildata/map/alcal-las-americas">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="7III foildata">
+    <meta property="og:title" content="Alcalá → Las Americas – Downwind Foiling Run | 7III foildata">
+    <meta property="og:description" content="Alcalá → Las Americas Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <meta property="og:url" content="https://project7iii.com/foildata/map/alcal-las-americas">
+    <meta property="og:image" content="https://project7iii.com/foildata/og.png">
+<meta property="og:image:alt" content="7III foildata – foiling spots, routes, gear and tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://project7iii.com/foildata/og.png">
+    <meta name="twitter:title" content="Alcalá → Las Americas – Downwind Foiling Run | 7III foildata">
+    <meta name="twitter:description" content="Alcalá → Las Americas Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"WebPage","description":"Alcalá → Las Americas Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.","isPartOf":{"@type":"WebSite","name":"7III foildata","url":"https:\/\/project7iii.com\/foildata\/"},"name":"Alcalá → Las Americas – Downwind Foiling Run | 7III foildata","url":"https:\/\/project7iii.com\/foildata\/map\/alcal-las-americas"}</script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favi/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favi/favicon-32x32.png">
@@ -25,8 +38,8 @@
     <div class="container">
             <header>
           <div class="logo">
-            <a href="/foildata">
-                <h1><span class="iii">7III</span> foildata</h1>
+            <a href="/foildata/">
+                <div class="site-title"><span class="iii">7III</span> foildata</div>
             </a>
           </div>
       
@@ -35,7 +48,7 @@
             <li class="nav-item"><a href="/foildata/about">about</a></li>
 <li class="nav-item"><a href="/foildata/parawings">parawings</a></li>
 <li class="nav-item"><a href="/foildata/map/spots">spots</a></li>
-<li class="nav-item"><a href="/foildata/map">map</a></li>
+<li class="nav-item"><a href="/foildata/map/">map</a></li>
 <li class="nav-item"><a href="/foildata/conditions">conditions</a></li>
 <li class="nav-item"><a href="/foildata/safety">safety</a></li>
 
@@ -255,7 +268,7 @@
             }
             
             // Get spot data
-            const spotData = {"name":"Alcalá → Las Americas","country":"ES","id":"alcal-las-americas","distance":20.3,"locations":[{"lat":28.201297865912718,"lng":-16.83203622162892},{"lat":28.200590388164656,"lng":-16.83250289644671},{"lat":28.197506945508312,"lng":-16.833224921846217},{"lat":28.19120450738524,"lng":-16.831454224928848},{"lat":28.17295210180591,"lng":-16.823966323960338},{"lat":28.155029854895204,"lng":-16.81186755653051},{"lat":28.128612653338436,"lng":-16.793431339494624},{"lat":28.108722880680315,"lng":-16.78026261304051},{"lat":28.079430848678772,"lng":-16.75949673941181},{"lat":28.06682136780037,"lng":-16.752555476517905},{"lat":28.053465854010607,"lng":-16.742620229639464},{"lat":28.04811873051018,"lng":-16.734752338863004},{"lat":28.052542723035355,"lng":-16.731495410166225}],"kind":"downwind-run","infos":[{"tag":"description","userName":"nilsmango","id":"E3CB2396-55F1-4F25-8420-699EA7094B5D","spotId":"alcal-las-americas","date":"2026-02-26T09:20:35Z","text":"Best run on the island!"}],"videos":[],"pending":false};
+            const spotData = {"locations":[{"lng":-16.83203622162892,"lat":28.201297865912718},{"lng":-16.83250289644671,"lat":28.200590388164656},{"lng":-16.833224921846217,"lat":28.197506945508312},{"lng":-16.831454224928848,"lat":28.19120450738524},{"lng":-16.823966323960338,"lat":28.17295210180591},{"lng":-16.81186755653051,"lat":28.155029854895204},{"lng":-16.793431339494624,"lat":28.128612653338436},{"lng":-16.78026261304051,"lat":28.108722880680315},{"lng":-16.75949673941181,"lat":28.079430848678772},{"lng":-16.752555476517905,"lat":28.06682136780037},{"lng":-16.742620229639464,"lat":28.053465854010607},{"lng":-16.734752338863004,"lat":28.04811873051018},{"lng":-16.731495410166225,"lat":28.052542723035355}],"infos":[{"date":"2026-02-26T09:20:35Z","userName":"nilsmango","id":"E3CB2396-55F1-4F25-8420-699EA7094B5D","spotId":"alcal-las-americas","tag":"description","text":"Best run on the island!"}],"videos":[],"distance":20.3,"id":"alcal-las-americas","kind":"downwind-run","name":"Alcalá → Las Americas","country":"ES","pending":false};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -291,12 +304,8 @@
                 } else {
                     // Route with multiple points
                     const points = spotData.locations.map(loc => [loc.lat, loc.lng]);
-                    const turfPoints = spotData.locations.map(loc => [loc.lng, loc.lat]);
-                    const line = turf.lineString(turfPoints);
-                    const curved = turf.bezierSpline(line);
-                    const smoothPoints = curved.geometry.coordinates.map(c => [c[1], c[0]]);
                     // Create a polyline
-                    L.polyline(smoothPoints, {
+                    L.polyline(points, {
                         color: '#E7FF00',
                         weight: 4,
                         opacity: 1.0
@@ -925,3 +934,5 @@ function escapeXml(unsafe) {
   });
 }
         </script>
+    </body>
+    </html>

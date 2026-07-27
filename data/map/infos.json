@@ -1871,5 +1871,13 @@
         "id": "phantom-test-spot-1785159605-25b0c12efa135233",
         "date": "2026-07-27T13:40:05+00:00",
         "spotId": "phantom-test-spot-1785159605"
+    },
+    {
+        "text": "This is a test spot created by the automated build process. It should be removed automatically.",
+        "tag": "description",
+        "userName": "foildata tester",
+        "id": "phantom-test-spot-1785163661-17828e8d8efaffc2",
+        "date": "2026-07-27T14:47:41+00:00",
+        "spotId": "phantom-test-spot-1785163661"
     }
 ]

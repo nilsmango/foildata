@@ -5,12 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <title>Porís de Abona → El Médano</title>
+    <title>Porís de Abona → El Médano – Downwind Foiling Run | 7III foildata</title>
     <link rel="stylesheet" href="/foildata/styles.css">
-    <meta name="description" content="Downwind Foiling Run Porís de Abona → El Médano. Foiling spot with access information, conditions, local contact, videos, distance, start and end coordinates, and GPX Track Download.">
+    <meta name="description" content="Porís de Abona → El Médano Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://project7iii.com/foildata/map/poris-de-abona-el-medano">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="7III foildata">
+    <meta property="og:title" content="Porís de Abona → El Médano – Downwind Foiling Run | 7III foildata">
+    <meta property="og:description" content="Porís de Abona → El Médano Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <meta property="og:url" content="https://project7iii.com/foildata/map/poris-de-abona-el-medano">
+    <meta property="og:image" content="https://project7iii.com/foildata/og.png">
+<meta property="og:image:alt" content="7III foildata – foiling spots, routes, gear and tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://project7iii.com/foildata/og.png">
+    <meta name="twitter:title" content="Porís de Abona → El Médano – Downwind Foiling Run | 7III foildata">
+    <meta name="twitter:description" content="Porís de Abona → El Médano Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"WebPage","description":"Porís de Abona → El Médano Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.","isPartOf":{"@type":"WebSite","name":"7III foildata","url":"https:\/\/project7iii.com\/foildata\/"},"name":"Porís de Abona → El Médano – Downwind Foiling Run | 7III foildata","url":"https:\/\/project7iii.com\/foildata\/map\/poris-de-abona-el-medano"}</script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favi/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favi/favicon-32x32.png">
@@ -25,8 +38,8 @@
     <div class="container">
             <header>
           <div class="logo">
-            <a href="/foildata">
-                <h1><span class="iii">7III</span> foildata</h1>
+            <a href="/foildata/">
+                <div class="site-title"><span class="iii">7III</span> foildata</div>
             </a>
           </div>
       
@@ -35,7 +48,7 @@
             <li class="nav-item"><a href="/foildata/about">about</a></li>
 <li class="nav-item"><a href="/foildata/parawings">parawings</a></li>
 <li class="nav-item"><a href="/foildata/map/spots">spots</a></li>
-<li class="nav-item"><a href="/foildata/map">map</a></li>
+<li class="nav-item"><a href="/foildata/map/">map</a></li>
 <li class="nav-item"><a href="/foildata/conditions">conditions</a></li>
 <li class="nav-item"><a href="/foildata/safety">safety</a></li>
 
@@ -100,7 +113,7 @@
         </div>
     </div>
     <div class="info-content">
-        Bigger El Médano run.<br>You have to really be far out when coming to the harbour wall, otherwise you are in the backwash, and it's brutal.
+        Bigger El Médano run.<br>You have to really be far out when coming to the harbour wall, otherwise you are in the backwash, and it&#39;s brutal.
     </div>
     <div class="info-actions">
         <div class="vote-btn" data-info-id="poris-de-abona-el-medano-min9duqo-2tdtr" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
@@ -280,7 +293,7 @@
             }
             
             // Get spot data
-            const spotData = {"kind":"downwind-run","distance":22.4,"pending":false,"country":"ES","locations":[{"lat":28.16435410654023,"lng":-16.43136262893677},{"lat":28.163975765366793,"lng":-16.429774761199955},{"lat":28.161989452262134,"lng":-16.424474716186527},{"lat":28.160589552309293,"lng":-16.421728134155277},{"lat":28.148746422879817,"lng":-16.42138481140137},{"lat":28.14185940025912,"lng":-16.42267227172852},{"lat":28.111202995495855,"lng":-16.424045562744144},{"lat":28.09833226290091,"lng":-16.42662048339844},{"lat":28.073949349991395,"lng":-16.43983840942383},{"lat":28.054257244023297,"lng":-16.455287933349613},{"lat":28.046985400591012,"lng":-16.49631500244141},{"lat":28.039258528153397,"lng":-16.53202056884766},{"lat":28.040338051040777,"lng":-16.54227733612061}],"infos":[{"id":"poris-de-abona-el-medano-min9duqo-2tdtr","tag":"description","text":"Bigger El Médano run.\nYou have to really be far out when coming to the harbour wall, otherwise you are in the backwash, and it's brutal.","date":"2025-12-01T14:42:57.120Z","userName":"nilsmango","spotId":"poris-de-abona-el-medano"},{"date":"2025-12-19T13:48:38+00:00","id":"694557b60a57c","spotId":"poris-de-abona-el-medano","userUrl":"","tag":"description","text":"You can also start your downwind run a bit lower down, in Abades!","userName":"nilsmango"}],"name":"Porís de Abona → El Médano","id":"poris-de-abona-el-medano"};
+            const spotData = {"id":"poris-de-abona-el-medano","pending":false,"distance":22.4,"country":"ES","name":"Porís de Abona → El Médano","kind":"downwind-run","infos":[{"date":"2025-12-01T14:42:57.120Z","id":"poris-de-abona-el-medano-min9duqo-2tdtr","spotId":"poris-de-abona-el-medano","tag":"description","text":"Bigger El Médano run.\nYou have to really be far out when coming to the harbour wall, otherwise you are in the backwash, and it's brutal.","userName":"nilsmango"},{"tag":"description","spotId":"poris-de-abona-el-medano","userName":"nilsmango","userUrl":"","date":"2025-12-19T13:48:38+00:00","id":"694557b60a57c","text":"You can also start your downwind run a bit lower down, in Abades!"}],"locations":[{"lat":28.16435410654023,"lng":-16.43136262893677},{"lat":28.163975765366793,"lng":-16.429774761199955},{"lat":28.161989452262134,"lng":-16.424474716186527},{"lat":28.160589552309293,"lng":-16.421728134155277},{"lat":28.148746422879817,"lng":-16.42138481140137},{"lat":28.14185940025912,"lng":-16.42267227172852},{"lat":28.111202995495855,"lng":-16.424045562744144},{"lat":28.09833226290091,"lng":-16.42662048339844},{"lat":28.073949349991395,"lng":-16.43983840942383},{"lat":28.054257244023297,"lng":-16.455287933349613},{"lat":28.046985400591012,"lng":-16.49631500244141},{"lat":28.039258528153397,"lng":-16.53202056884766},{"lat":28.040338051040777,"lng":-16.54227733612061}]};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -316,12 +329,8 @@
                 } else {
                     // Route with multiple points
                     const points = spotData.locations.map(loc => [loc.lat, loc.lng]);
-                    const turfPoints = spotData.locations.map(loc => [loc.lng, loc.lat]);
-                    const line = turf.lineString(turfPoints);
-                    const curved = turf.bezierSpline(line);
-                    const smoothPoints = curved.geometry.coordinates.map(c => [c[1], c[0]]);
                     // Create a polyline
-                    L.polyline(smoothPoints, {
+                    L.polyline(points, {
                         color: '#E7FF00',
                         weight: 4,
                         opacity: 1.0
@@ -950,3 +959,5 @@ function escapeXml(unsafe) {
   });
 }
         </script>
+    </body>
+    </html>

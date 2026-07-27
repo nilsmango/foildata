@@ -5,12 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <title>Granadilla de Abona → Arona</title>
+    <title>Granadilla de Abona → Arona – Downwind Foiling Run | 7III foildata</title>
     <link rel="stylesheet" href="/foildata/styles.css">
-    <meta name="description" content="Downwind Foiling Run Granadilla de Abona → Arona. Foiling spot with access information, conditions, local contact, videos, distance, start and end coordinates, and GPX Track Download.">
+    <meta name="description" content="Granadilla de Abona → Arona Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://project7iii.com/foildata/map/granadilla-de-abona-arona">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="7III foildata">
+    <meta property="og:title" content="Granadilla de Abona → Arona – Downwind Foiling Run | 7III foildata">
+    <meta property="og:description" content="Granadilla de Abona → Arona Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <meta property="og:url" content="https://project7iii.com/foildata/map/granadilla-de-abona-arona">
+    <meta property="og:image" content="https://project7iii.com/foildata/og.png">
+<meta property="og:image:alt" content="7III foildata – foiling spots, routes, gear and tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://project7iii.com/foildata/og.png">
+    <meta name="twitter:title" content="Granadilla de Abona → Arona – Downwind Foiling Run | 7III foildata">
+    <meta name="twitter:description" content="Granadilla de Abona → Arona Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.">
+    <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"WebPage","description":"Granadilla de Abona → Arona Downwind Foiling Run in Spain, with map coordinates, access details, conditions, local notes, videos and community updates.","isPartOf":{"@type":"WebSite","name":"7III foildata","url":"https:\/\/project7iii.com\/foildata\/"},"name":"Granadilla de Abona → Arona – Downwind Foiling Run | 7III foildata","url":"https:\/\/project7iii.com\/foildata\/map\/granadilla-de-abona-arona"}</script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favi/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favi/favicon-32x32.png">
@@ -25,8 +38,8 @@
     <div class="container">
             <header>
           <div class="logo">
-            <a href="/foildata">
-                <h1><span class="iii">7III</span> foildata</h1>
+            <a href="/foildata/">
+                <div class="site-title"><span class="iii">7III</span> foildata</div>
             </a>
           </div>
       
@@ -35,7 +48,7 @@
             <li class="nav-item"><a href="/foildata/about">about</a></li>
 <li class="nav-item"><a href="/foildata/parawings">parawings</a></li>
 <li class="nav-item"><a href="/foildata/map/spots">spots</a></li>
-<li class="nav-item"><a href="/foildata/map">map</a></li>
+<li class="nav-item"><a href="/foildata/map/">map</a></li>
 <li class="nav-item"><a href="/foildata/conditions">conditions</a></li>
 <li class="nav-item"><a href="/foildata/safety">safety</a></li>
 
@@ -75,7 +88,7 @@
         </div>
     </div>
     <div class="info-content">
-        Longer Harbour Run<br>I don't know where to get out really. Sketchy as if you overshoot and you most likely die ;)
+        Longer Harbour Run<br>I don&#39;t know where to get out really. Sketchy as if you overshoot and you most likely die ;)
     </div>
     <div class="info-actions">
         <div class="vote-btn" data-info-id="granadilla-de-abona-arona-min9h0h8-bwv0z" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
@@ -255,7 +268,7 @@
             }
             
             // Get spot data
-            const spotData = {"kind":"downwind-run","distance":22.7,"pending":false,"country":"ES","locations":[{"lat":28.076770327321935,"lng":-16.502172946929935},{"lat":28.06630015281589,"lng":-16.503138542175297},{"lat":28.059407835560144,"lng":-16.50455474853516},{"lat":28.056832570638814,"lng":-16.502881050109867},{"lat":28.04198572298303,"lng":-16.50300979614258},{"lat":28.030015853768045,"lng":-16.505928039550785},{"lat":28.00607212133814,"lng":-16.539573669433597},{"lat":27.99591715912407,"lng":-16.56600952148438},{"lat":27.99864545194509,"lng":-16.60669326782227},{"lat":28.00137367569477,"lng":-16.62986755371094},{"lat":27.99875912931371,"lng":-16.63467407226563},{"lat":27.998872806562442,"lng":-16.646175384521488},{"lat":28.000615842693005,"lng":-16.660251617431644},{"lat":28.005276431245772,"lng":-16.664242744445804},{"lat":28.008459156353474,"lng":-16.664028167724613}],"infos":[{"date":"2025-12-01T14:45:24.524Z","id":"granadilla-de-abona-arona-min9h0h8-bwv0z","spotId":"granadilla-de-abona-arona","votes":1,"tag":"description","text":"Longer Harbour Run\nI don't know where to get out really. Sketchy as if you overshoot and you most likely die ;)","userName":"nilsmango"}],"name":"Granadilla de Abona → Arona","id":"granadilla-de-abona-arona"};
+            const spotData = {"locations":[{"lat":28.076770327321935,"lng":-16.502172946929935},{"lat":28.06630015281589,"lng":-16.503138542175297},{"lat":28.059407835560144,"lng":-16.50455474853516},{"lat":28.056832570638814,"lng":-16.502881050109867},{"lat":28.04198572298303,"lng":-16.50300979614258},{"lat":28.030015853768045,"lng":-16.505928039550785},{"lat":28.00607212133814,"lng":-16.539573669433597},{"lat":27.99591715912407,"lng":-16.56600952148438},{"lat":27.99864545194509,"lng":-16.60669326782227},{"lat":28.00137367569477,"lng":-16.62986755371094},{"lat":27.99875912931371,"lng":-16.63467407226563},{"lat":27.998872806562442,"lng":-16.646175384521488},{"lat":28.000615842693005,"lng":-16.660251617431644},{"lat":28.005276431245772,"lng":-16.664242744445804},{"lat":28.008459156353474,"lng":-16.664028167724613}],"infos":[{"tag":"description","spotId":"granadilla-de-abona-arona","userName":"nilsmango","votes":1,"date":"2025-12-01T14:45:24.524Z","id":"granadilla-de-abona-arona-min9h0h8-bwv0z","text":"Longer Harbour Run\nI don't know where to get out really. Sketchy as if you overshoot and you most likely die ;)"}],"distance":22.7,"id":"granadilla-de-abona-arona","kind":"downwind-run","country":"ES","name":"Granadilla de Abona → Arona","pending":false};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -291,12 +304,8 @@
                 } else {
                     // Route with multiple points
                     const points = spotData.locations.map(loc => [loc.lat, loc.lng]);
-                    const turfPoints = spotData.locations.map(loc => [loc.lng, loc.lat]);
-                    const line = turf.lineString(turfPoints);
-                    const curved = turf.bezierSpline(line);
-                    const smoothPoints = curved.geometry.coordinates.map(c => [c[1], c[0]]);
                     // Create a polyline
-                    L.polyline(smoothPoints, {
+                    L.polyline(points, {
                         color: '#E7FF00',
                         weight: 4,
                         opacity: 1.0
@@ -925,3 +934,5 @@ function escapeXml(unsafe) {
   });
 }
         </script>
+    </body>
+    </html>
