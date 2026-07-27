@@ -61,6 +61,18 @@ body {
   overflow: hidden;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 h2 {
   margin-top: 1rem;
   margin-bottom: 0.5rem;
@@ -140,7 +152,7 @@ a:hover {
   text-decoration: none;
 }
 
-.logo h1 {
+.logo .site-title {
   font-size: 3rem;
   color: var(--text);
   position: relative;
@@ -487,7 +499,7 @@ textarea {
     width: 250px;
   }
 
-  .logo h1 {
+  .logo .site-title {
     font-size: 2rem;
     font-weight: 400;
   }

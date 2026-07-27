@@ -773,7 +773,7 @@ header {
     text-decoration: none;
 }
 
-.logo h1 {
+.logo .site-title {
     font-size: 3rem;
     color: var(--text);
     position: relative;

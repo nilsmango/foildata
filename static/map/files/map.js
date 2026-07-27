@@ -194,12 +194,8 @@ function renderSpots() {
       const points = spot.locations.map((loc) => [loc.lat, loc.lng])
       console.log("Route points:", points)
       
-      const turfPoints = spot.locations.map(loc => [loc.lng, loc.lat]);
-      const line = turf.lineString(turfPoints);
-      const curved = turf.bezierSpline(line);
-      const smoothPoints = curved.geometry.coordinates.map(c => [c[1], c[0]]);
       // Create a polyline for the route
-      const polyline = L.polyline(smoothPoints, {
+      const polyline = L.polyline(points, {
         color: spot.pending ? "#888" : "#E7FF00",
         weight: 4,
         opacity: spot.pending ? 0.6 : 1.0,

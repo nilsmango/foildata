@@ -2,18 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="project7III" content="project7III">
-    <meta property="og:title" content="Foiling map of the world – downwind runs, wing & parawing spots">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://project7iii.com/foildata/map">
-    <meta property="og:image" content="https://project7iii.com/foildata/map/Foiling map of the world.png">
-    <meta property="og:image:alt" content="The foiling map of the world centered over one of the best lakes in the world">
-    <meta property="og:description" content="Foiling map of the world with downwind runs, wing foil spots, parawing spots, wake thief spots, and water sports locations worldwide.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <title>Foiling map of the world – downwind runs, wing & parawing spots</title>
-    <meta name="description" content="Interactive foiling map with downwind foiling runs, wing foil spots, parawing spots, wake thief spots, and water sports locations worldwide.">
+    <title>Foiling Map of the World | 7III foildata</title>
+    <meta name="description" content="Interactive worldwide foiling map with downwind runs, wingfoil, parawing, surf foil, pump foil and wake thief spots.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://project7iii.com/foildata/map/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="7III foildata">
+    <meta property="og:title" content="Foiling Map of the World | 7III foildata">
+    <meta property="og:url" content="https://project7iii.com/foildata/map/">
+    <meta property="og:image" content="https://project7iii.com/foildata/og.png">
+    <meta property="og:image:alt" content="7III foildata – foiling spots, downwind runs and gear">
+    <meta property="og:description" content="Interactive worldwide foiling map with downwind runs, wingfoil, parawing, surf foil, pump foil and wake thief spots.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Foiling Map of the World | 7III foildata">
+    <meta name="twitter:description" content="Explore worldwide foiling spots and downwind routes.">
+    <meta name="twitter:image" content="https://project7iii.com/foildata/og.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","description":"Interactive worldwide foiling map with downwind runs and foiling spots.","isPartOf":{"@type":"WebSite","name":"7III foildata","url":"https://project7iii.com/foildata/"},"name":"Foiling Map of the World","url":"https://project7iii.com/foildata/map/"}</script>
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favi/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favi/favicon-32x32.png">
@@ -22,21 +29,18 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-    <!-- Leaflet -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
 <body>
+    <h1 class="visually-hidden">Foiling map of the world</h1>
     <div id="map"></div>
     <div class="map-controls">
         <div class="logo">
             <a href="/foildata">
-                <h1><span class="iii">7III</span> foildata</h1>
+                <div class="site-title"><span class="iii">7III</span> foildata</div>
             </a>
         </div>
         
