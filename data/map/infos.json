@@ -1879,5 +1879,21 @@
         "id": "phantom-test-spot-1785163661-17828e8d8efaffc2",
         "date": "2026-07-27T14:47:41+00:00",
         "spotId": "phantom-test-spot-1785163661"
+    },
+    {
+        "tag": "description",
+        "text": "This is a test spot created by the automated build process. It should be removed automatically.",
+        "userName": "foildata tester",
+        "id": "phantom-test-spot-1785163686-030257454b1aeb09",
+        "date": "2026-07-27T14:48:06+00:00",
+        "spotId": "phantom-test-spot-1785163686"
+    },
+    {
+        "text": "This is a test spot created by the automated build process. It should be removed automatically.",
+        "userName": "foildata tester",
+        "tag": "description",
+        "id": "phantom-test-spot-1785847958-31000bc96f38093f",
+        "date": "2026-08-04T12:52:38+00:00",
+        "spotId": "phantom-test-spot-1785847958"
     }
 ]

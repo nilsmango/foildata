@@ -264,7 +264,7 @@
             }
             
             // Get spot data
-            const spotData = {"kind":"wind-spot","country":"US","infos":[{"userName":"Foiled My Plans","date":"2026-01-16T21:55:58.299Z","tag":"conditions","spotId":"cabrillo-beach-outside","text":"Windy on all days except winter","id":"cabrillo-beach-outside-mkhf3wm3-7yqtm"}],"state":"CA","pending":false,"name":"Cabrillo Beach [Outside]","locations":[{"lat":33.70756208727991,"lng":-118.2824993133545}],"id":"cabrillo-beach-outside"};
+            const spotData = {"pending":false,"country":"US","locations":[{"lat":33.70756208727991,"lng":-118.2824993133545}],"name":"Cabrillo Beach [Outside]","infos":[{"tag":"conditions","date":"2026-01-16T21:55:58.299Z","id":"cabrillo-beach-outside-mkhf3wm3-7yqtm","spotId":"cabrillo-beach-outside","userName":"Foiled My Plans","text":"Windy on all days except winter"}],"id":"cabrillo-beach-outside","state":"CA","kind":"wind-spot"};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
