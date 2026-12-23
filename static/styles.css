@@ -17,8 +17,6 @@
         0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     --star-size: 24px;
     --product-image-width: 600px;
-    --vote-background: #ffee91;
-    --hover-vote-background: #ffe491;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,8 +37,6 @@
         --shadow:
             0 4px 6px -1px rgba(255, 255, 255, 0.1),
             0 2px 4px -1px rgba(255, 255, 255, 0.06);
-        --vote-background: #3E3E3E;
-        --hover-vote-background: #2D2D2D;
     }
 
     input, textarea, select {
@@ -880,57 +876,13 @@ footer {
     margin-top: 0.25rem;
 }
 
-/* Voting */
 #compare {
     margin-bottom: 2rem;
-}
-
-.vote-options {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-.vote-btn {
-    background-color: var(--vote-background);
-    border-radius: 8px;
-    padding: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-align: center;
-}
-
-.vote-btn:hover {
-    background-color: var(--hover-vote-background);
-}
-
-.vote-btn.voted {
-    background-color: var(--hover-vote-background);
-}
-
-.vote-count {
-    font-weight: bold;
-    font-size: 1.2rem;
-    margin-top: 5px;
 }
 
 .contact-section {
     margin-top: 0rem;
     padding-top: 1rem;
-}
-
-.message {
-    margin-top: 20px;
-    margin-bottom: 20px;
-    padding: 10px;
-    border-radius: 999px;
-    text-align: center;
-    max-width: 600px;
-}
-
-.success {
-    background-color: var(--vote-background);
 }
 
 /* Responsive adjustments */

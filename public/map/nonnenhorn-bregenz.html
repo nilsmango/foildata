@@ -92,16 +92,6 @@
     <div class="info-content">
         Nice run on Lake Bodensee. Train available!<br>You can also get out at Lindau for a shorter run.
     </div>
-    <div class="info-actions">
-        <div class="vote-btn" data-info-id="nonnenhorn-bregenz-mfns375r-sfby6" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-            <span class="vote-icon">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                                <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                            </svg>
-            </span>
-            <span class="vote-count">1</span>
-        </div>
-    </div>
     <hr class="info-separator">
   </div></div>
           <div class="main-button" id="add-info-btn" style="margin-top: 1.5rem;">+ Add Info</div>
@@ -270,7 +260,7 @@
             }
             
             // Get spot data
-            const spotData = {"pending":false,"id":"nonnenhorn-bregenz","distance":13.1,"name":"Nonnenhorn → Bregenz","country":"DE","locations":[{"lng":9.606395959854128,"lat":47.57436882722977},{"lng":9.605687856674194,"lat":47.57393454403194},{"lng":9.605376720428467,"lat":47.572986346533845},{"lng":9.605880975723268,"lat":47.57224080514678},{"lng":9.613938331604006,"lat":47.566478787526776},{"lng":9.619946479797363,"lat":47.56416221988916},{"lng":9.625740051269533,"lat":47.56204826252451},{"lng":9.67294692993164,"lat":47.53841246697672},{"lng":9.688739776611328,"lat":47.53134283040666},{"lng":9.710540771484377,"lat":47.52519958545897},{"lng":9.72667694091797,"lat":47.5153457091302},{"lng":9.740281105041506,"lat":47.50701194306801},{"lng":9.742196202278139,"lat":47.50491742335094},{"lng":9.742577075958254,"lat":47.504562288884}],"infos":[{"spotId":"nonnenhorn-bregenz","id":"nonnenhorn-bregenz-mfns375r-sfby6","text":"Nice run on Lake Bodensee. Train available!\nYou can also get out at Lindau for a shorter run.","userName":"Nils Mango","date":"2025-09-17T09:27:25.695Z","votes":1,"userUrl":"https:\/\/nilsmango.ch","tag":"description"}],"kind":"downwind-run"};
+            const spotData = {"locations":[{"lng":9.606395959854128,"lat":47.57436882722977},{"lng":9.605687856674194,"lat":47.57393454403194},{"lng":9.605376720428467,"lat":47.572986346533845},{"lng":9.605880975723268,"lat":47.57224080514678},{"lng":9.613938331604006,"lat":47.566478787526776},{"lng":9.619946479797363,"lat":47.56416221988916},{"lng":9.625740051269533,"lat":47.56204826252451},{"lng":9.67294692993164,"lat":47.53841246697672},{"lng":9.688739776611328,"lat":47.53134283040666},{"lng":9.710540771484377,"lat":47.52519958545897},{"lng":9.72667694091797,"lat":47.5153457091302},{"lng":9.740281105041506,"lat":47.50701194306801},{"lng":9.742196202278139,"lat":47.50491742335094},{"lng":9.742577075958254,"lat":47.504562288884}],"country":"DE","pending":false,"infos":[{"date":"2025-09-17T09:27:25.695Z","text":"Nice run on Lake Bodensee. Train available!\nYou can also get out at Lindau for a shorter run.","tag":"description","id":"nonnenhorn-bregenz-mfns375r-sfby6","userUrl":"https:\/\/nilsmango.ch","userName":"Nils Mango","spotId":"nonnenhorn-bregenz"}],"id":"nonnenhorn-bregenz","distance":13.1,"kind":"downwind-run","name":"Nonnenhorn → Bregenz"};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -364,48 +354,6 @@
                   });
                 });
             });
-            
-            // Vote functionality
-            const infoContainer = document.querySelector('.info-container');
-
-            if (infoContainer) {
-                infoContainer.addEventListener('click', async (event) => {
-                    // Use event.target.closest() to find the nearest ancestor (or the element itself)
-                    // that has the class 'vote-btn'.
-                    const button = event.target.closest('.vote-btn');
-
-                    // If a .vote-btn was clicked (or a child element inside it)
-                    if (button) {
-                        const infoId = button.getAttribute('data-info-id');
-                        const voteCount = button.querySelector('.vote-count');
-
-                        try {
-                            const response = await fetch('vote-info.php', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({ infoId })
-                            });
-
-                            const data = await response.json();
-
-                            if (data.success) {
-                                voteCount.textContent = data.votes;
-                                button.classList.add('voted'); // Optional: Add a class to change appearance after voting
-                            } else {
-                                // Handle error message from server (e.g., user already voted)
-                                alert(data.message);
-                            }
-                        } catch (error) {
-                            console.error('Error voting:', error);
-                            alert('An error occurred while trying to vote.');
-                        }
-                    }
-                });
-            } else {
-                console.error("'.info-container' element not found. Event delegation for voting cannot be set up.");
-            }
             
             // Add info form submission
             document.getElementById('add-info-form').addEventListener('submit', async (event) => {
@@ -550,16 +498,6 @@
                       </div>
                     </div>
                     <div class="info-content">${infoTextWithLinks}</div>
-                    <div class="info-actions">
-                      <div class="vote-btn" data-info-id="${info.id}" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-                        <span class="vote-icon">
-                          <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                            <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                          </svg>
-                        </span>
-                        <span class="vote-count">${info.votes ?? 0}</span>
-                      </div>
-                    </div>
                     <hr class="info-separator">
                   `;
 
@@ -569,39 +507,6 @@
               })
               .catch(err => console.error('Error loading pending infos:', err));
             
-            // Function to update vote counts based on infos.json data
-            function updateVoteCounts() {
-              // Fetch the infos.json file
-              fetch('infos.json')
-                .then(response => response.json())
-                .then(infos => {
-                  // Create a map of id to votes for quick lookup
-                  const votesMap = {};
-                  infos.forEach(info => {
-                    votesMap[info.id] = info.votes || 0; // Default to 0 if votes property doesn't exist
-                  });
-                  
-                  // Find all vote buttons
-                  const voteButtons = document.querySelectorAll('.vote-btn[data-info-id]');
-                  
-                  // Update each vote button with the corresponding vote count
-                  voteButtons.forEach(button => {
-                    const infoId = button.getAttribute('data-info-id');
-                    const voteCountSpan = button.querySelector('.vote-count');
-                    
-                    if (infoId && voteCountSpan && votesMap.hasOwnProperty(infoId)) {
-                      voteCountSpan.textContent = votesMap[infoId];
-                    }
-                  });
-                })
-                .catch(error => {
-                  console.error('Error fetching or processing infos.json:', error);
-                });
-            }
-
-            // Call the function when the DOM is fully loaded
-            document.addEventListener('DOMContentLoaded', updateVoteCounts);
-
             async function loadVideos() {
   const jsonFile = "spots.json";
   const res = await fetch(jsonFile);

@@ -16,8 +16,6 @@
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --star-size: 24px;
   --product-image-width: 600px;
-  --vote-background: #ffee91;
-  --hover-vote-background: #ffe491;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,8 +34,6 @@
     --badge-active-background: #0864cf;
     --badge-active-text: #ffffff;
     --shadow: 0 4px 6px -1px rgba(255, 255, 255, 0.9), 0 2px 4px -1px rgba(255, 255, 255, 0.94);
-    --vote-background: #011c89;
-    --hover-vote-background: #0022ac;
   }
 
   input {

@@ -48,16 +48,9 @@ foreach ($allInfos as $info) {
     }
 }
 
-// Sort infos by votes (if any) and then by date
+// Show the newest local notes first.
 usort($spotInfos, function($a, $b) {
-    $aVotes = $a['votes'] ?? 0;
-    $bVotes = $b['votes'] ?? 0;
-    
-    if ($aVotes === $bVotes) {
-        return strtotime($b['date']) - strtotime($a['date']);
-    }
-    
-    return $bVotes - $aVotes;
+    return strtotime($b['date']) <=> strtotime($a['date']);
 });
 
 // Group infos by tag
@@ -192,16 +185,6 @@ function formatTextWithLinks($text) {
                                 </div>
                                 <div class="info-content">
                                     <?php echo formatTextWithLinks(nl2br(htmlspecialchars($info['text']))); ?>
-                                </div>
-                                <div class="info-actions">
-                                    <div class="vote-btn" data-info-id="<?php echo htmlspecialchars($info['id']); ?>" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-                                        <span class="vote-icon">
-                                            <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                                                            <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                                                        </svg>
-                                        </span>
-                                        <span class="vote-count"><?php echo $info['votes'] ?? 0; ?></span>
-                                    </div>
                                 </div>
                                 <hr class="info-separator">
                             </div>
@@ -522,35 +505,6 @@ function formatTextWithLinks($text) {
                       item.style.display = 'none';
                   }
               });
-            });
-        });
-        
-        // Vote functionality
-        document.querySelectorAll('.vote-btn').forEach(button => {
-            button.addEventListener('click', async () => {
-                const infoId = button.getAttribute('data-info-id');
-                const voteCount = button.querySelector('.vote-count');
-                
-                try {
-                    const response = await fetch('vote-info.php', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({ infoId })
-                    });
-                    
-                    const data = await response.json();
-                    
-                    if (data.success) {
-                        voteCount.textContent = data.votes;
-                        button.classList.add('voted');
-                    } else {
-                        alert(data.message);
-                    }
-                } catch (error) {
-                    console.error('Error voting:', error);
-                }
             });
         });
         

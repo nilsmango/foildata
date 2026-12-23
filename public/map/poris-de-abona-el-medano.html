@@ -90,16 +90,6 @@
     <div class="info-content">
         You can also start your downwind run a bit lower down, in Abades!
     </div>
-    <div class="info-actions">
-        <div class="vote-btn" data-info-id="694557b60a57c" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-            <span class="vote-icon">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                                <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                            </svg>
-            </span>
-            <span class="vote-count">0</span>
-        </div>
-    </div>
     <hr class="info-separator">
   </div><div class="info-item" data-tag="description">
     <div class="info-header">
@@ -114,16 +104,6 @@
     </div>
     <div class="info-content">
         Bigger El Médano run.<br>You have to really be far out when coming to the harbour wall, otherwise you are in the backwash, and it&#39;s brutal.
-    </div>
-    <div class="info-actions">
-        <div class="vote-btn" data-info-id="poris-de-abona-el-medano-min9duqo-2tdtr" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-            <span class="vote-icon">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                                <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                            </svg>
-            </span>
-            <span class="vote-count">0</span>
-        </div>
     </div>
     <hr class="info-separator">
   </div></div>
@@ -293,7 +273,7 @@
             }
             
             // Get spot data
-            const spotData = {"distance":22.4,"pending":false,"name":"Porís de Abona → El Médano","id":"poris-de-abona-el-medano","kind":"downwind-run","country":"ES","locations":[{"lng":-16.43136262893677,"lat":28.16435410654023},{"lng":-16.429774761199955,"lat":28.163975765366793},{"lng":-16.424474716186527,"lat":28.161989452262134},{"lng":-16.421728134155277,"lat":28.160589552309293},{"lng":-16.42138481140137,"lat":28.148746422879817},{"lng":-16.42267227172852,"lat":28.14185940025912},{"lng":-16.424045562744144,"lat":28.111202995495855},{"lng":-16.42662048339844,"lat":28.09833226290091},{"lng":-16.43983840942383,"lat":28.073949349991395},{"lng":-16.455287933349613,"lat":28.054257244023297},{"lng":-16.49631500244141,"lat":28.046985400591012},{"lng":-16.53202056884766,"lat":28.039258528153397},{"lng":-16.54227733612061,"lat":28.040338051040777}],"infos":[{"id":"poris-de-abona-el-medano-min9duqo-2tdtr","text":"Bigger El Médano run.\nYou have to really be far out when coming to the harbour wall, otherwise you are in the backwash, and it's brutal.","date":"2025-12-01T14:42:57.120Z","userName":"nilsmango","tag":"description","spotId":"poris-de-abona-el-medano"},{"id":"694557b60a57c","userName":"nilsmango","date":"2025-12-19T13:48:38+00:00","spotId":"poris-de-abona-el-medano","tag":"description","userUrl":"","text":"You can also start your downwind run a bit lower down, in Abades!"}]};
+            const spotData = {"locations":[{"lng":-16.43136262893677,"lat":28.16435410654023},{"lng":-16.429774761199955,"lat":28.163975765366793},{"lng":-16.424474716186527,"lat":28.161989452262134},{"lng":-16.421728134155277,"lat":28.160589552309293},{"lng":-16.42138481140137,"lat":28.148746422879817},{"lng":-16.42267227172852,"lat":28.14185940025912},{"lng":-16.424045562744144,"lat":28.111202995495855},{"lng":-16.42662048339844,"lat":28.09833226290091},{"lng":-16.43983840942383,"lat":28.073949349991395},{"lng":-16.455287933349613,"lat":28.054257244023297},{"lng":-16.49631500244141,"lat":28.046985400591012},{"lng":-16.53202056884766,"lat":28.039258528153397},{"lng":-16.54227733612061,"lat":28.040338051040777}],"id":"poris-de-abona-el-medano","kind":"downwind-run","country":"ES","pending":false,"distance":22.4,"infos":[{"date":"2025-12-01T14:42:57.120Z","id":"poris-de-abona-el-medano-min9duqo-2tdtr","spotId":"poris-de-abona-el-medano","userName":"nilsmango","tag":"description","text":"Bigger El Médano run.\nYou have to really be far out when coming to the harbour wall, otherwise you are in the backwash, and it's brutal."},{"date":"2025-12-19T13:48:38+00:00","text":"You can also start your downwind run a bit lower down, in Abades!","tag":"description","id":"694557b60a57c","userUrl":"","userName":"nilsmango","spotId":"poris-de-abona-el-medano"}],"name":"Porís de Abona → El Médano"};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -387,48 +367,6 @@
                   });
                 });
             });
-            
-            // Vote functionality
-            const infoContainer = document.querySelector('.info-container');
-
-            if (infoContainer) {
-                infoContainer.addEventListener('click', async (event) => {
-                    // Use event.target.closest() to find the nearest ancestor (or the element itself)
-                    // that has the class 'vote-btn'.
-                    const button = event.target.closest('.vote-btn');
-
-                    // If a .vote-btn was clicked (or a child element inside it)
-                    if (button) {
-                        const infoId = button.getAttribute('data-info-id');
-                        const voteCount = button.querySelector('.vote-count');
-
-                        try {
-                            const response = await fetch('vote-info.php', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({ infoId })
-                            });
-
-                            const data = await response.json();
-
-                            if (data.success) {
-                                voteCount.textContent = data.votes;
-                                button.classList.add('voted'); // Optional: Add a class to change appearance after voting
-                            } else {
-                                // Handle error message from server (e.g., user already voted)
-                                alert(data.message);
-                            }
-                        } catch (error) {
-                            console.error('Error voting:', error);
-                            alert('An error occurred while trying to vote.');
-                        }
-                    }
-                });
-            } else {
-                console.error("'.info-container' element not found. Event delegation for voting cannot be set up.");
-            }
             
             // Add info form submission
             document.getElementById('add-info-form').addEventListener('submit', async (event) => {
@@ -573,16 +511,6 @@
                       </div>
                     </div>
                     <div class="info-content">${infoTextWithLinks}</div>
-                    <div class="info-actions">
-                      <div class="vote-btn" data-info-id="${info.id}" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-                        <span class="vote-icon">
-                          <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                            <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                          </svg>
-                        </span>
-                        <span class="vote-count">${info.votes ?? 0}</span>
-                      </div>
-                    </div>
                     <hr class="info-separator">
                   `;
 
@@ -592,39 +520,6 @@
               })
               .catch(err => console.error('Error loading pending infos:', err));
             
-            // Function to update vote counts based on infos.json data
-            function updateVoteCounts() {
-              // Fetch the infos.json file
-              fetch('infos.json')
-                .then(response => response.json())
-                .then(infos => {
-                  // Create a map of id to votes for quick lookup
-                  const votesMap = {};
-                  infos.forEach(info => {
-                    votesMap[info.id] = info.votes || 0; // Default to 0 if votes property doesn't exist
-                  });
-                  
-                  // Find all vote buttons
-                  const voteButtons = document.querySelectorAll('.vote-btn[data-info-id]');
-                  
-                  // Update each vote button with the corresponding vote count
-                  voteButtons.forEach(button => {
-                    const infoId = button.getAttribute('data-info-id');
-                    const voteCountSpan = button.querySelector('.vote-count');
-                    
-                    if (infoId && voteCountSpan && votesMap.hasOwnProperty(infoId)) {
-                      voteCountSpan.textContent = votesMap[infoId];
-                    }
-                  });
-                })
-                .catch(error => {
-                  console.error('Error fetching or processing infos.json:', error);
-                });
-            }
-
-            // Call the function when the DOM is fully loaded
-            document.addEventListener('DOMContentLoaded', updateVoteCounts);
-
             async function loadVideos() {
   const jsonFile = "spots.json";
   const res = await fetch(jsonFile);

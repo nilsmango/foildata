@@ -92,16 +92,6 @@
     <div class="info-content">
         South west wind or Bise, both direction works to downwind, around 1h run if you don&#39;t fall.
     </div>
-    <div class="info-actions">
-        <div class="vote-btn" data-info-id="coppet-rolle-m9x0wcm8-ksw5m" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-            <span class="vote-icon">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                                <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                            </svg>
-            </span>
-            <span class="vote-count">2</span>
-        </div>
-    </div>
     <hr class="info-separator">
   </div></div>
           <div class="main-button" id="add-info-btn" style="margin-top: 1.5rem;">+ Add Info</div>
@@ -270,7 +260,7 @@
             }
             
             // Get spot data
-            const spotData = {"videos":[{"date":"2025-04-25T16:45:44.288Z","url":"https:\/\/youtu.be\/Bci5peqkgP4?si=ZqJpN7UVbmyIpotx","kind":"YouTube"}],"pending":false,"id":"coppet-rolle","distance":19.1,"name":"Coppet → Rolle","country":"CH","locations":[{"lng":6.194229125976563,"lat":46.314924290063686},{"lng":6.224098205566406,"lat":46.341358008326225},{"lng":6.271133422851563,"lat":46.38530687721014},{"lng":6.309070587158203,"lat":46.412535054149465},{"lng":6.335506439208984,"lat":46.4356091699836},{"lng":6.336107254028321,"lat":46.45246484786335}],"infos":[{"spotId":"coppet-rolle","id":"coppet-rolle-m9x0wcm8-ksw5m","text":"South west wind or Bise, both direction works to downwind, around 1h run if you don't fall.","userName":"Yvonvite","date":"2025-04-25T16:45:44.288Z","votes":2,"userUrl":"https:\/\/www.instagram.com\/stories\/yvonvite\/","tag":"wind-direction"}],"kind":"downwind-run"};
+            const spotData = {"id":"coppet-rolle","kind":"downwind-run","videos":[{"date":"2025-04-25T16:45:44.288Z","url":"https:\/\/youtu.be\/Bci5peqkgP4?si=ZqJpN7UVbmyIpotx","kind":"YouTube"}],"infos":[{"text":"South west wind or Bise, both direction works to downwind, around 1h run if you don't fall.","date":"2025-04-25T16:45:44.288Z","tag":"wind-direction","id":"coppet-rolle-m9x0wcm8-ksw5m","userUrl":"https:\/\/www.instagram.com\/stories\/yvonvite\/","userName":"Yvonvite","spotId":"coppet-rolle"}],"locations":[{"lng":6.194229125976563,"lat":46.314924290063686},{"lng":6.224098205566406,"lat":46.341358008326225},{"lng":6.271133422851563,"lat":46.38530687721014},{"lng":6.309070587158203,"lat":46.412535054149465},{"lng":6.335506439208984,"lat":46.4356091699836},{"lng":6.336107254028321,"lat":46.45246484786335}],"country":"CH","pending":false,"name":"Coppet → Rolle","distance":19.1};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -364,48 +354,6 @@
                   });
                 });
             });
-            
-            // Vote functionality
-            const infoContainer = document.querySelector('.info-container');
-
-            if (infoContainer) {
-                infoContainer.addEventListener('click', async (event) => {
-                    // Use event.target.closest() to find the nearest ancestor (or the element itself)
-                    // that has the class 'vote-btn'.
-                    const button = event.target.closest('.vote-btn');
-
-                    // If a .vote-btn was clicked (or a child element inside it)
-                    if (button) {
-                        const infoId = button.getAttribute('data-info-id');
-                        const voteCount = button.querySelector('.vote-count');
-
-                        try {
-                            const response = await fetch('vote-info.php', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({ infoId })
-                            });
-
-                            const data = await response.json();
-
-                            if (data.success) {
-                                voteCount.textContent = data.votes;
-                                button.classList.add('voted'); // Optional: Add a class to change appearance after voting
-                            } else {
-                                // Handle error message from server (e.g., user already voted)
-                                alert(data.message);
-                            }
-                        } catch (error) {
-                            console.error('Error voting:', error);
-                            alert('An error occurred while trying to vote.');
-                        }
-                    }
-                });
-            } else {
-                console.error("'.info-container' element not found. Event delegation for voting cannot be set up.");
-            }
             
             // Add info form submission
             document.getElementById('add-info-form').addEventListener('submit', async (event) => {
@@ -550,16 +498,6 @@
                       </div>
                     </div>
                     <div class="info-content">${infoTextWithLinks}</div>
-                    <div class="info-actions">
-                      <div class="vote-btn" data-info-id="${info.id}" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-                        <span class="vote-icon">
-                          <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                            <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                          </svg>
-                        </span>
-                        <span class="vote-count">${info.votes ?? 0}</span>
-                      </div>
-                    </div>
                     <hr class="info-separator">
                   `;
 
@@ -569,39 +507,6 @@
               })
               .catch(err => console.error('Error loading pending infos:', err));
             
-            // Function to update vote counts based on infos.json data
-            function updateVoteCounts() {
-              // Fetch the infos.json file
-              fetch('infos.json')
-                .then(response => response.json())
-                .then(infos => {
-                  // Create a map of id to votes for quick lookup
-                  const votesMap = {};
-                  infos.forEach(info => {
-                    votesMap[info.id] = info.votes || 0; // Default to 0 if votes property doesn't exist
-                  });
-                  
-                  // Find all vote buttons
-                  const voteButtons = document.querySelectorAll('.vote-btn[data-info-id]');
-                  
-                  // Update each vote button with the corresponding vote count
-                  voteButtons.forEach(button => {
-                    const infoId = button.getAttribute('data-info-id');
-                    const voteCountSpan = button.querySelector('.vote-count');
-                    
-                    if (infoId && voteCountSpan && votesMap.hasOwnProperty(infoId)) {
-                      voteCountSpan.textContent = votesMap[infoId];
-                    }
-                  });
-                })
-                .catch(error => {
-                  console.error('Error fetching or processing infos.json:', error);
-                });
-            }
-
-            // Call the function when the DOM is fully loaded
-            document.addEventListener('DOMContentLoaded', updateVoteCounts);
-
             async function loadVideos() {
   const jsonFile = "spots.json";
   const res = await fetch(jsonFile);

@@ -71,7 +71,8 @@
   
             
             <h2>Project updates</h2>
-            <p><strong>December 18, 2025:</strong> Added <a href="/foildata/map/spots">foiling spots</a>, a list of foiling spots found in the foiling map, and updated all the pages.<br>
+            <p><strong>December 23, 2026:</strong> We added lots of new spots and cleaned up the site a bit. The <a href="/foildata/map">foiling map</a> now has 161 spots.<br>
+            <strong>December 18, 2025:</strong> Added <a href="/foildata/map/spots">foiling spots</a>, a list of foiling spots found in the foiling map, and updated all the pages.<br>
             <strong>September 10, 2025:</strong> Added <a href="/foildata/conditions">conditions</a> for the first spot in Switzerland.<br>
             <strong>July 29, 2025:</strong> Added coordinates to foil spots and GPX file download to downwind runs. This will make the Garmin voyagers happy.<br>
             <strong>April 24, 2025:</strong> <a href="/foildata/map">Foiling map</a> is ready to use!<br>
@@ -80,28 +81,6 @@
             <strong>April 16, 2025:</strong> Everything should work now! Browse, compare, review, and add <a href="parawings">parawings</a>, comments, and videos.<br>
             <strong>April 15, 2025:</strong> First online prototype. A lot of things are not yet working. Will fix in the next couple of days.</p>
         </div>
-            <div class="vote-section">
-                <div class="vote-title">What should we add next? Cast your vote!</div>
-                <div class="vote-options">
-                    <!-- We can use any names, but they must be called boards, foils, and map in the data-option and id attributes, also remove votes.json to reset, or just edit it. -->
-                    <div class="vote-btn" data-option="boards">
-                        <div>Boards</div>
-                        <div class="vote-count" id="boards-count">0</div>
-                    </div>
-                    <div class="vote-btn" data-option="foils">
-                        <div>Foils</div>
-                        <div class="vote-count" id="foils-count">0</div>
-                    </div>
-                    <div class="vote-btn" data-option="map">
-                        <div>Wind Calendar</div>
-                        <div class="vote-count" id="map-count">0</div>
-                    </div>
-                </div>
-                <div id="message" class="message" style="display: none;"></div>
-            </div>
-                
-        
-        
         <div class="contact-section">
             <p>Have questions or suggestions? We'd love to hear from you!</p>
             <a href="mailto:7+2@project7iii.com" class="main-button small">Send us an email</a>
@@ -129,129 +108,6 @@
     fetch('/foildata/.maintenance', { cache: 'no-store' })
       .then(r => { if (r.ok) document.getElementById('maintenance-banner').style.display = 'block'; })
       .catch(() => {});
-    </script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-    // Initialize vote counts from server
-    let voteCounts = {
-        'boards': 0,
-        'foils': 0,
-        'map': 0
-    };
-    
-    // Check if user has already voted in this session
-    let hasVoted = sessionStorage.getItem('hasVoted');
-    
-    // Fetch initial vote counts from server
-    fetchVoteCounts();
-    
-    // If user already voted, show the voted state
-    if (hasVoted) {
-        const votedOption = sessionStorage.getItem('votedOption');
-        if (votedOption) {
-            const votedButton = document.querySelector(`.vote-btn[data-option="${votedOption}"]`);
-            if (votedButton) {
-                votedButton.classList.add('voted');
-            }
-            
-            const messageEl = document.getElementById('message');
-            messageEl.textContent = "Thanks for your vote!";
-            messageEl.classList.add('success');
-            messageEl.style.display = 'block';
-        }
-    }
-    
-    // Add click event listeners to vote buttons
-    document.querySelectorAll('.vote-btn').forEach(button => {
-        button.addEventListener('click', function() {
-            const option = this.getAttribute('data-option');
-            
-            // Check if user already voted
-            if (hasVoted) {
-                showMessage("You've already voted!");
-                return;
-            }
-            
-            // Send vote to server
-            sendVoteToServer(option);
-        });
-    });
-    
-    function fetchVoteCounts() {
-        fetch('get-votes.php')
-            .then(response => response.json())
-            .then(data => {
-                // Update local vote counts
-                voteCounts = data;
-                updateVoteCounts();
-            })
-            .catch(error => {
-                console.error('Error fetching vote counts:', error);
-            });
-    }
-    
-    function updateVoteCounts() {
-        document.getElementById('boards-count').textContent = voteCounts.boards;
-        document.getElementById('foils-count').textContent = voteCounts.foils;
-        document.getElementById('map-count').textContent = voteCounts.map;
-    }
-    
-    function showMessage(text) {
-        const messageEl = document.getElementById('message');
-        messageEl.textContent = text;
-        messageEl.classList.add('success');
-        messageEl.style.display = 'block';
-        
-        // Hide message after 3 seconds
-        setTimeout(() => {
-            messageEl.style.display = 'none';
-        }, 3000);
-    }
-    
-    function sendVoteToServer(option) {
-        fetch('vote.php', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ 
-                option: option 
-            }),
-        })
-        .then(response => {
-            if (!response.ok) {
-                return response.json().then(err => { throw err; });
-            }
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
-                // Update vote counts
-                voteCounts = data.votes;
-                updateVoteCounts();
-                
-                // Mark user's vote
-                const votedButton = document.querySelector(`.vote-btn[data-option="${option}"]`);
-                votedButton.classList.add('voted');
-                
-                // Save vote in session storage
-                sessionStorage.setItem('hasVoted', 'true');
-                sessionStorage.setItem('votedOption', option);
-                
-                // Show success message
-                showMessage("Thanks for your vote!");
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            if (error.error) {
-                showMessage("Error: " + error.error);
-            } else {
-                showMessage("An error occurred while recording your vote.");
-            }
-        });
-    }
-});
     </script>
 </body>
 </html>

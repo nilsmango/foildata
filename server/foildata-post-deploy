@@ -30,12 +30,9 @@ for relative_path in \
     brands.json \
     parawing-edits.json \
     parawings.json \
-    voters.json \
-    votes.json \
     map/infos.json \
     map/pending-infos.json \
-    map/spots.json \
-    map/votes.json
+    map/spots.json
 do
     path="$site_root/$relative_path"
     test -f "$path"

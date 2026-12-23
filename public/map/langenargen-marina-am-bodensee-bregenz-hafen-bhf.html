@@ -90,16 +90,6 @@
     <div class="info-content">
         Needs shuttle to reach starting point otherwise it’s a 20 min walk from the train station. Train back from Bregenz Hafen via Lindau Insel always at xx:53 one transfer to Rb93 in Lindau always at xx:22. Same connection works for the Nonnenhorn-Bregenz run where your have to walk less. Best Sections in front of the Lindau Insel. Works best with a westerly Föhn but also with super light thermal west wind in spring/summer. Most of the time you ride to the right on a regular stance since the wind and waves are often w-sw. If you can’t make it, exits are on the west side of Lindau Insel and Lochau. Hit me up for further Questions and a Partywave! IG: jurij.scheibler
     </div>
-    <div class="info-actions">
-        <div class="vote-btn" data-info-id="langenargen-marina-am-bodensee-bregenz-hafen-bhf-mjx0t86t-xtfl9" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-            <span class="vote-icon">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                                <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                            </svg>
-            </span>
-            <span class="vote-count">2</span>
-        </div>
-    </div>
     <hr class="info-separator">
   </div></div>
           <div class="main-button" id="add-info-btn" style="margin-top: 1.5rem;">+ Add Info</div>
@@ -268,7 +258,7 @@
             }
             
             // Get spot data
-            const spotData = {"pending":false,"id":"langenargen-marina-am-bodensee-bregenz-hafen-bhf","distance":17.1,"name":"Langenargen Marina am Bodensee → Bregenz Hafen Bhf","country":"DE","locations":[{"lng":9.560208320617678,"lat":47.58603522091796},{"lng":9.559028148651125,"lat":47.58638256747346},{"lng":9.558126926422121,"lat":47.585716817883906},{"lng":9.557783603668215,"lat":47.58506553291814},{"lng":9.595184326171877,"lat":47.56749225365282},{"lng":9.676895141601564,"lat":47.53621055123139},{"lng":9.750237464904787,"lat":47.50804105362256}],"infos":[{"spotId":"langenargen-marina-am-bodensee-bregenz-hafen-bhf","id":"langenargen-marina-am-bodensee-bregenz-hafen-bhf-mjx0t86t-xtfl9","text":"Needs shuttle to reach starting point otherwise it’s a 20 min walk from the train station. Train back from Bregenz Hafen via Lindau Insel always at xx:53 one transfer to Rb93 in Lindau always at xx:22. Same connection works for the Nonnenhorn-Bregenz run where your have to walk less. Best Sections in front of the Lindau Insel. Works best with a westerly Föhn but also with super light thermal west wind in spring\/summer. Most of the time you ride to the right on a regular stance since the wind and waves are often w-sw. If you can’t make it, exits are on the west side of Lindau Insel and Lochau. Hit me up for further Questions and a Partywave! IG: jurij.scheibler","userName":"Jurij.Scheibler","date":"2026-01-02T15:20:21.942Z","votes":2,"tag":"description"}],"kind":"downwind-run"};
+            const spotData = {"kind":"downwind-run","country":"DE","id":"langenargen-marina-am-bodensee-bregenz-hafen-bhf","name":"Langenargen Marina am Bodensee → Bregenz Hafen Bhf","locations":[{"lng":9.560208320617678,"lat":47.58603522091796},{"lng":9.559028148651125,"lat":47.58638256747346},{"lng":9.558126926422121,"lat":47.585716817883906},{"lng":9.557783603668215,"lat":47.58506553291814},{"lng":9.595184326171877,"lat":47.56749225365282},{"lng":9.676895141601564,"lat":47.53621055123139},{"lng":9.750237464904787,"lat":47.50804105362256}],"pending":false,"distance":17.1,"infos":[{"date":"2026-01-02T15:20:21.942Z","id":"langenargen-marina-am-bodensee-bregenz-hafen-bhf-mjx0t86t-xtfl9","spotId":"langenargen-marina-am-bodensee-bregenz-hafen-bhf","userName":"Jurij.Scheibler","tag":"description","text":"Needs shuttle to reach starting point otherwise it’s a 20 min walk from the train station. Train back from Bregenz Hafen via Lindau Insel always at xx:53 one transfer to Rb93 in Lindau always at xx:22. Same connection works for the Nonnenhorn-Bregenz run where your have to walk less. Best Sections in front of the Lindau Insel. Works best with a westerly Föhn but also with super light thermal west wind in spring\/summer. Most of the time you ride to the right on a regular stance since the wind and waves are often w-sw. If you can’t make it, exits are on the west side of Lindau Insel and Lochau. Hit me up for further Questions and a Partywave! IG: jurij.scheibler"}]};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -362,48 +352,6 @@
                   });
                 });
             });
-            
-            // Vote functionality
-            const infoContainer = document.querySelector('.info-container');
-
-            if (infoContainer) {
-                infoContainer.addEventListener('click', async (event) => {
-                    // Use event.target.closest() to find the nearest ancestor (or the element itself)
-                    // that has the class 'vote-btn'.
-                    const button = event.target.closest('.vote-btn');
-
-                    // If a .vote-btn was clicked (or a child element inside it)
-                    if (button) {
-                        const infoId = button.getAttribute('data-info-id');
-                        const voteCount = button.querySelector('.vote-count');
-
-                        try {
-                            const response = await fetch('vote-info.php', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({ infoId })
-                            });
-
-                            const data = await response.json();
-
-                            if (data.success) {
-                                voteCount.textContent = data.votes;
-                                button.classList.add('voted'); // Optional: Add a class to change appearance after voting
-                            } else {
-                                // Handle error message from server (e.g., user already voted)
-                                alert(data.message);
-                            }
-                        } catch (error) {
-                            console.error('Error voting:', error);
-                            alert('An error occurred while trying to vote.');
-                        }
-                    }
-                });
-            } else {
-                console.error("'.info-container' element not found. Event delegation for voting cannot be set up.");
-            }
             
             // Add info form submission
             document.getElementById('add-info-form').addEventListener('submit', async (event) => {
@@ -548,16 +496,6 @@
                       </div>
                     </div>
                     <div class="info-content">${infoTextWithLinks}</div>
-                    <div class="info-actions">
-                      <div class="vote-btn" data-info-id="${info.id}" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-                        <span class="vote-icon">
-                          <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                            <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                          </svg>
-                        </span>
-                        <span class="vote-count">${info.votes ?? 0}</span>
-                      </div>
-                    </div>
                     <hr class="info-separator">
                   `;
 
@@ -567,39 +505,6 @@
               })
               .catch(err => console.error('Error loading pending infos:', err));
             
-            // Function to update vote counts based on infos.json data
-            function updateVoteCounts() {
-              // Fetch the infos.json file
-              fetch('infos.json')
-                .then(response => response.json())
-                .then(infos => {
-                  // Create a map of id to votes for quick lookup
-                  const votesMap = {};
-                  infos.forEach(info => {
-                    votesMap[info.id] = info.votes || 0; // Default to 0 if votes property doesn't exist
-                  });
-                  
-                  // Find all vote buttons
-                  const voteButtons = document.querySelectorAll('.vote-btn[data-info-id]');
-                  
-                  // Update each vote button with the corresponding vote count
-                  voteButtons.forEach(button => {
-                    const infoId = button.getAttribute('data-info-id');
-                    const voteCountSpan = button.querySelector('.vote-count');
-                    
-                    if (infoId && voteCountSpan && votesMap.hasOwnProperty(infoId)) {
-                      voteCountSpan.textContent = votesMap[infoId];
-                    }
-                  });
-                })
-                .catch(error => {
-                  console.error('Error fetching or processing infos.json:', error);
-                });
-            }
-
-            // Call the function when the DOM is fully loaded
-            document.addEventListener('DOMContentLoaded', updateVoteCounts);
-
             async function loadVideos() {
   const jsonFile = "spots.json";
   const res = await fetch(jsonFile);

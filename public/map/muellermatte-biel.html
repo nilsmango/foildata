@@ -86,16 +86,6 @@
     <div class="info-content">
         Drop start dock, in summer a lot of weeds. In winter at least 85 cm high.
     </div>
-    <div class="info-actions">
-        <div class="vote-btn" data-info-id="muellermatte-biel-mje2he5j-17cpd" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-            <span class="vote-icon">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                                <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                            </svg>
-            </span>
-            <span class="vote-count">0</span>
-        </div>
-    </div>
     <hr class="info-separator">
   </div></div>
           <div class="main-button" id="add-info-btn" style="margin-top: 1.5rem;">+ Add Info</div>
@@ -264,7 +254,7 @@
             }
             
             // Get spot data
-            const spotData = {"pending":false,"id":"muellermatte-biel","name":"Müllermatte, Biel","country":"CH","locations":[{"lng":7.2281134128570566,"lat":47.132968903962926}],"infos":[{"id":"muellermatte-biel-mje2he5j-17cpd","spotId":"muellermatte-biel","text":"Drop start dock, in summer a lot of weeds. In winter at least 85 cm high. ","date":"2025-12-20T08:59:31.687Z","userName":"nilsmango","tag":"description"}],"videos":[{"date":"2025-12-20T08:59:31.687Z","url":"https:\/\/www.instagram.com\/reel\/DRxnZCMDV-g\/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==","kind":"Insta"}],"kind":"pump-foil-dock"};
+            const spotData = {"kind":"pump-foil-dock","country":"CH","id":"muellermatte-biel","name":"Müllermatte, Biel","locations":[{"lng":7.2281134128570566,"lat":47.132968903962926}],"pending":false,"videos":[{"date":"2025-12-20T08:59:31.687Z","url":"https:\/\/www.instagram.com\/reel\/DRxnZCMDV-g\/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==","kind":"Insta"}],"infos":[{"tag":"description","date":"2025-12-20T08:59:31.687Z","userName":"nilsmango","text":"Drop start dock, in summer a lot of weeds. In winter at least 85 cm high. ","id":"muellermatte-biel-mje2he5j-17cpd","spotId":"muellermatte-biel"}]};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -358,48 +348,6 @@
                   });
                 });
             });
-            
-            // Vote functionality
-            const infoContainer = document.querySelector('.info-container');
-
-            if (infoContainer) {
-                infoContainer.addEventListener('click', async (event) => {
-                    // Use event.target.closest() to find the nearest ancestor (or the element itself)
-                    // that has the class 'vote-btn'.
-                    const button = event.target.closest('.vote-btn');
-
-                    // If a .vote-btn was clicked (or a child element inside it)
-                    if (button) {
-                        const infoId = button.getAttribute('data-info-id');
-                        const voteCount = button.querySelector('.vote-count');
-
-                        try {
-                            const response = await fetch('vote-info.php', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({ infoId })
-                            });
-
-                            const data = await response.json();
-
-                            if (data.success) {
-                                voteCount.textContent = data.votes;
-                                button.classList.add('voted'); // Optional: Add a class to change appearance after voting
-                            } else {
-                                // Handle error message from server (e.g., user already voted)
-                                alert(data.message);
-                            }
-                        } catch (error) {
-                            console.error('Error voting:', error);
-                            alert('An error occurred while trying to vote.');
-                        }
-                    }
-                });
-            } else {
-                console.error("'.info-container' element not found. Event delegation for voting cannot be set up.");
-            }
             
             // Add info form submission
             document.getElementById('add-info-form').addEventListener('submit', async (event) => {
@@ -544,16 +492,6 @@
                       </div>
                     </div>
                     <div class="info-content">${infoTextWithLinks}</div>
-                    <div class="info-actions">
-                      <div class="vote-btn" data-info-id="${info.id}" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-                        <span class="vote-icon">
-                          <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                            <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                          </svg>
-                        </span>
-                        <span class="vote-count">${info.votes ?? 0}</span>
-                      </div>
-                    </div>
                     <hr class="info-separator">
                   `;
 
@@ -563,39 +501,6 @@
               })
               .catch(err => console.error('Error loading pending infos:', err));
             
-            // Function to update vote counts based on infos.json data
-            function updateVoteCounts() {
-              // Fetch the infos.json file
-              fetch('infos.json')
-                .then(response => response.json())
-                .then(infos => {
-                  // Create a map of id to votes for quick lookup
-                  const votesMap = {};
-                  infos.forEach(info => {
-                    votesMap[info.id] = info.votes || 0; // Default to 0 if votes property doesn't exist
-                  });
-                  
-                  // Find all vote buttons
-                  const voteButtons = document.querySelectorAll('.vote-btn[data-info-id]');
-                  
-                  // Update each vote button with the corresponding vote count
-                  voteButtons.forEach(button => {
-                    const infoId = button.getAttribute('data-info-id');
-                    const voteCountSpan = button.querySelector('.vote-count');
-                    
-                    if (infoId && voteCountSpan && votesMap.hasOwnProperty(infoId)) {
-                      voteCountSpan.textContent = votesMap[infoId];
-                    }
-                  });
-                })
-                .catch(error => {
-                  console.error('Error fetching or processing infos.json:', error);
-                });
-            }
-
-            // Call the function when the DOM is fully loaded
-            document.addEventListener('DOMContentLoaded', updateVoteCounts);
-
             async function loadVideos() {
   const jsonFile = "spots.json";
   const res = await fetch(jsonFile);

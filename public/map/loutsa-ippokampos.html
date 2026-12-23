@@ -92,16 +92,6 @@
     <div class="info-content">
         Classic Loutsa Run. Featured on Downwind Leaderboard.
     </div>
-    <div class="info-actions">
-        <div class="vote-btn" data-info-id="loutsa-ippokampos-mj5iw35u-9ypa1" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-            <span class="vote-icon">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                                <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                            </svg>
-            </span>
-            <span class="vote-count">0</span>
-        </div>
-    </div>
     <hr class="info-separator">
   </div></div>
           <div class="main-button" id="add-info-btn" style="margin-top: 1.5rem;">+ Add Info</div>
@@ -270,7 +260,7 @@
             }
             
             // Get spot data
-            const spotData = {"distance":6.5,"pending":false,"name":"Loutsa - Ippokampos","id":"loutsa-ippokampos","kind":"downwind-run","country":"GR","locations":[{"lng":24.04066987216116,"lat":37.99008124599638},{"lng":24.01817321777344,"lat":37.93718119611036},{"lng":24.013538360595707,"lat":37.935928285550695}],"infos":[{"id":"loutsa-ippokampos-mj5iw35u-9ypa1","userName":"ced_voyager","date":"2025-12-14T09:28:55.554Z","spotId":"loutsa-ippokampos","tag":"description","userUrl":"https:\/\/www.instagram.com\/ced_voyager\/","text":"Classic Loutsa Run. Featured on Downwind Leaderboard. "}]};
+            const spotData = {"kind":"downwind-run","country":"GR","id":"loutsa-ippokampos","name":"Loutsa - Ippokampos","locations":[{"lng":24.04066987216116,"lat":37.99008124599638},{"lng":24.01817321777344,"lat":37.93718119611036},{"lng":24.013538360595707,"lat":37.935928285550695}],"pending":false,"distance":6.5,"infos":[{"userName":"ced_voyager","tag":"description","id":"loutsa-ippokampos-mj5iw35u-9ypa1","spotId":"loutsa-ippokampos","userUrl":"https:\/\/www.instagram.com\/ced_voyager\/","date":"2025-12-14T09:28:55.554Z","text":"Classic Loutsa Run. Featured on Downwind Leaderboard. "}]};
             
             // Get the appropriate icon based on spot type and pending status
             function getIcon(type, isPending) {
@@ -364,48 +354,6 @@
                   });
                 });
             });
-            
-            // Vote functionality
-            const infoContainer = document.querySelector('.info-container');
-
-            if (infoContainer) {
-                infoContainer.addEventListener('click', async (event) => {
-                    // Use event.target.closest() to find the nearest ancestor (or the element itself)
-                    // that has the class 'vote-btn'.
-                    const button = event.target.closest('.vote-btn');
-
-                    // If a .vote-btn was clicked (or a child element inside it)
-                    if (button) {
-                        const infoId = button.getAttribute('data-info-id');
-                        const voteCount = button.querySelector('.vote-count');
-
-                        try {
-                            const response = await fetch('vote-info.php', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({ infoId })
-                            });
-
-                            const data = await response.json();
-
-                            if (data.success) {
-                                voteCount.textContent = data.votes;
-                                button.classList.add('voted'); // Optional: Add a class to change appearance after voting
-                            } else {
-                                // Handle error message from server (e.g., user already voted)
-                                alert(data.message);
-                            }
-                        } catch (error) {
-                            console.error('Error voting:', error);
-                            alert('An error occurred while trying to vote.');
-                        }
-                    }
-                });
-            } else {
-                console.error("'.info-container' element not found. Event delegation for voting cannot be set up.");
-            }
             
             // Add info form submission
             document.getElementById('add-info-form').addEventListener('submit', async (event) => {
@@ -550,16 +498,6 @@
                       </div>
                     </div>
                     <div class="info-content">${infoTextWithLinks}</div>
-                    <div class="info-actions">
-                      <div class="vote-btn" data-info-id="${info.id}" style="padding: 5px 15px 8px; display: inline-block; margin-top: 0.5rem;">
-                        <span class="vote-icon">
-                          <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" style="position: relative; top: 5px;">
-                            <path d="M12 4c-.5 0-1 .2-1.4.6l-6.8 6.8c-.8.8-.2 2.2.9 2.2h3.8v8.8c0 .8.7 1.6 1.5 1.6h4c.8 0 1.5-.8 1.5-1.6v-8.8h3.8c1.1 0 1.7-1.4.9-2.2l-6.8-6.8c-.4-.4-.9-.6-1.4-.6z"/>
-                          </svg>
-                        </span>
-                        <span class="vote-count">${info.votes ?? 0}</span>
-                      </div>
-                    </div>
                     <hr class="info-separator">
                   `;
 
@@ -569,39 +507,6 @@
               })
               .catch(err => console.error('Error loading pending infos:', err));
             
-            // Function to update vote counts based on infos.json data
-            function updateVoteCounts() {
-              // Fetch the infos.json file
-              fetch('infos.json')
-                .then(response => response.json())
-                .then(infos => {
-                  // Create a map of id to votes for quick lookup
-                  const votesMap = {};
-                  infos.forEach(info => {
-                    votesMap[info.id] = info.votes || 0; // Default to 0 if votes property doesn't exist
-                  });
-                  
-                  // Find all vote buttons
-                  const voteButtons = document.querySelectorAll('.vote-btn[data-info-id]');
-                  
-                  // Update each vote button with the corresponding vote count
-                  voteButtons.forEach(button => {
-                    const infoId = button.getAttribute('data-info-id');
-                    const voteCountSpan = button.querySelector('.vote-count');
-                    
-                    if (infoId && voteCountSpan && votesMap.hasOwnProperty(infoId)) {
-                      voteCountSpan.textContent = votesMap[infoId];
-                    }
-                  });
-                })
-                .catch(error => {
-                  console.error('Error fetching or processing infos.json:', error);
-                });
-            }
-
-            // Call the function when the DOM is fully loaded
-            document.addEventListener('DOMContentLoaded', updateVoteCounts);
-
             async function loadVideos() {
   const jsonFile = "spots.json";
   const res = await fetch(jsonFile);
