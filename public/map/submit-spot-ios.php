@@ -13,7 +13,7 @@ if (!$spot || !isset($spot['name']) || !isset($spot['locations'])) {
 
 $apiKey = $_SERVER['HTTP_X_API_KEY'] ?? '';
 
-$configFile = '.api-key';
+$configFile = '/etc/foildata/api-key';
 if (!file_exists($configFile)) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Server API key is not configured']);

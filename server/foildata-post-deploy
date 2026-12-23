@@ -1,0 +1,57 @@
+#!/bin/sh
+set -eu
+
+site_root=${1:-}
+deploy_user=${2:-}
+
+if [ "$site_root" != "/var/www/project7iii.com/foildata" ]; then
+    echo "Refusing unexpected Foildata root: $site_root" >&2
+    exit 2
+fi
+
+case "$deploy_user" in
+    ''|*[!A-Za-z0-9_-]*)
+        echo "Refusing invalid deployment user" >&2
+        exit 2
+        ;;
+esac
+
+test -f /etc/foildata/api-key
+test -f /usr/local/lib/foildata/image-upload.php
+runuser -u wp-foildata -- test -r /etc/foildata/api-key
+
+# Deployed application code and static content are not writable by PHP.
+chown -R root:root "$site_root"
+find "$site_root" -xdev -type d -exec chmod 0755 {} +
+find "$site_root" -xdev -type f -exec chmod 0644 {} +
+
+# Community data and uploaded media remain writable only by the Foildata pool.
+for relative_path in \
+    brands.json \
+    parawing-edits.json \
+    parawings.json \
+    voters.json \
+    votes.json \
+    map/infos.json \
+    map/pending-infos.json \
+    map/spots.json \
+    map/votes.json
+do
+    path="$site_root/$relative_path"
+    test -f "$path"
+    chown wp-foildata:wp-foildata "$path"
+    chmod 0664 "$path"
+done
+
+chown -R wp-foildata:wp-foildata "$site_root/images"
+find "$site_root/images" -xdev -type d -exec chmod 0775 {} +
+find "$site_root/images" -xdev -type f -exec chmod 0644 {} +
+
+# Rsync runs as the administrator account and needs directory-level access on
+# the next deployment. It does not need write ACLs on individual files.
+find "$site_root" -xdev -type d -exec setfacl -m "u:$deploy_user:rwx" {} +
+
+grep -Fq "'/etc/foildata/api-key'" "$site_root/map/submit-spot-ios.php"
+grep -Fq "'/usr/local/lib/foildata/image-upload.php'" "$site_root/submit-brand.php"
+find "$site_root" -xdev -type f -name '*.php' -print0 \
+    | xargs -0 -n 1 php -l >/dev/null

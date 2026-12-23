@@ -1,44 +1,37 @@
 <?php
-// Set error reporting for debugging (remove in production)
+// Public community image upload: never overwrite another upload or expose PHP errors.
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
-// Define upload directory
-$targetDir = "images/parawings/";
-
-// Create directory if it doesn't exist
-if (!file_exists($targetDir)) {
-    mkdir($targetDir, 0755, true);
-}
-
-// Response array
-$response = array('success' => false, 'message' => '', 'filename' => '');
-
-// Check if file was uploaded
-if (isset($_FILES["imageFile"]) && $_FILES["imageFile"]["error"] == 0) {
-    $filename = basename($_FILES["imageFile"]["name"]);
-    $targetFilePath = $targetDir . $filename;
-    $fileType = pathinfo($targetFilePath, PATHINFO_EXTENSION);
-    
-    // Allow certain file formats
-    $allowTypes = array('jpg', 'jpeg', 'png', 'gif');
-    if (in_array(strtolower($fileType), $allowTypes)) {
-        // Upload file to server
-        if (move_uploaded_file($_FILES["imageFile"]["tmp_name"], $targetFilePath)) {
-            $response['success'] = true;
-            $response['message'] = "The file " . $filename . " has been uploaded.";
-            $response['filename'] = $filename;
-        } else {
-            $response['message'] = "Sorry, there was an error uploading your file.";
-        }
-    } else {
-        $response['message'] = "Sorry, only JPG, JPEG, PNG & GIF files are allowed.";
-    }
-} else {
-    $response['message'] = "No file was uploaded or there was an upload error.";
-}
-
-// Return JSON response
+ini_set('display_errors', '0');
 header('Content-Type: application/json');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+$response = ['success' => false, 'message' => '', 'filename' => ''];
+$upload = $_FILES['imageFile'] ?? null;
+
+if (!is_array($upload) || ($upload['error'] ?? null) !== UPLOAD_ERR_OK || !isset($upload['tmp_name']) || !is_string($upload['tmp_name']) || !is_uploaded_file($upload['tmp_name'])) {
+    $response['message'] = 'No file was uploaded or there was an upload error.';
+} elseif (!isset($upload['size']) || !is_int($upload['size']) || $upload['size'] < 1 || $upload['size'] > 5 * 1024 * 1024) {
+    $response['message'] = 'Please upload an image smaller than 5 MB.';
+} else {
+    $image = @getimagesize($upload['tmp_name']);
+    $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif'];
+    $mime = class_exists('finfo') ? (new finfo(FILEINFO_MIME_TYPE))->file($upload['tmp_name']) : false;
+    if (!$image || !isset($allowed[$mime]) || ($image['mime'] ?? '') !== $mime || $image[0] < 1 || $image[1] < 1 || $image[0] > 12000 || $image[1] > 12000 || $image[0] * $image[1] > 40000000) {
+        $response['message'] = 'Sorry, only valid JPG, JPEG, PNG & GIF images are allowed.';
+    } else {
+        $targetDir = __DIR__ . '/images/parawings/';
+        if (!is_dir($targetDir) && !@mkdir($targetDir, 0755, true)) {
+            $response['message'] = 'Sorry, there was an error uploading your file.';
+        } else {
+            $filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+            $target = $targetDir . $filename;
+            if (!file_exists($target) && move_uploaded_file($upload['tmp_name'], $target)) {
+                chmod($target, 0644);
+                $response = ['success' => true, 'message' => 'The image has been uploaded.', 'filename' => $filename];
+            } else {
+                $response['message'] = 'Sorry, there was an error uploading your file.';
+            }
+        }
+    }
+}
 echo json_encode($response);
-?>

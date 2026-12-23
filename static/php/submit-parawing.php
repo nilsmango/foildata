@@ -1,7 +1,8 @@
 <?php
+require_once '/usr/local/lib/foildata/image-upload.php';
 // Enable error reporting for debugging
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 
 // Allow cross-origin requests
 header('Access-Control-Allow-Origin: *');
@@ -25,6 +26,35 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
+// Reject malformed names before any file or community-data write.
+foreach (['parawing', 'brand'] as $field) {
+    if (!isset($_POST[$field]) || !is_string($_POST[$field]) || trim($_POST[$field]) === '' || strlen($_POST[$field]) > 800) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Please enter a valid name.']);
+        exit;
+    }
+}
+foreach (['website', 'instagram', 'youtube'] as $field) {
+    if (isset($_POST[$field]) && (!is_string($_POST[$field]) || strlen($_POST[$field]) > 2048)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Please enter a valid link.']);
+        exit;
+    }
+}
+
+// Bound array-shaped size fields before count()/numeric conversion.
+foreach (['areaSqM','wingSpan','linesLengthCm','aspectRatio','weightKg','doubleSkin','listPriceUSD'] as $field) {
+    if (!isset($_POST[$field])) continue;
+    if (!is_array($_POST[$field]) || count($_POST[$field]) > 100) {
+        http_response_code(400); echo json_encode(['error'=>'Invalid size fields.']); exit;
+    }
+    foreach ($_POST[$field] as $value) {
+        if (!is_string($value) || strlen($value) > 80) {
+            http_response_code(400); echo json_encode(['error'=>'Invalid size fields.']); exit;
+        }
+    }
+}
+
 // Read existing parawings
 $parawings = [];
 if (file_exists($parawingsFile)) {
@@ -43,23 +73,14 @@ $newParawing = [
     'freshlyAdded' => true
 ];
 
-// Handle file upload if present
-if (!empty($_FILES['imageFilename']['tmp_name'])) {
-    $uploadDir = dirname($parawingsFile) . '/images/parawings/';
-    
-    // Create upload directory if it doesn't exist
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
-    }
-    
-    $newParawing['imageFilename'] = basename($_FILES['imageFilename']['name']);
-    $uploadPath = $uploadDir . $newParawing['imageFilename'];
-    
-    // Move uploaded file
-    if (!move_uploaded_file($_FILES['imageFilename']['tmp_name'], $uploadPath)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Failed to upload parawing image']);
-        exit();
+// Validate contents and use a server-generated filename; never overwrite media.
+if (isset($_FILES['imageFilename']) && (!is_array($_FILES['imageFilename']) || ($_FILES['imageFilename']['error'] ?? null) !== UPLOAD_ERR_NO_FILE)) {
+    try {
+        $newParawing['imageFilename'] = foildata_store_image($_FILES['imageFilename'], __DIR__ . '/images/parawings/');
+    } catch (RuntimeException $error) {
+        http_response_code(400);
+        echo json_encode(['error' => $error->getMessage()]);
+        exit;
     }
 }
 
@@ -72,7 +93,7 @@ if (isset($_POST['areaSqM'])) {
             'linesLengthCm' => !empty($_POST['linesLengthCm'][$i]) ? floatval($_POST['linesLengthCm'][$i]) : null,
             'aspectRatio' => !empty($_POST['aspectRatio'][$i]) ? floatval($_POST['aspectRatio'][$i]) : null,
             'weightKg' => !empty($_POST['weightKg'][$i]) ? floatval($_POST['weightKg'][$i]) : null,
-            'doubleSkin' => filter_var($_POST['doubleSkin'][$i], FILTER_VALIDATE_BOOLEAN),
+            'doubleSkin' => filter_var($_POST['doubleSkin'][$i] ?? 'false', FILTER_VALIDATE_BOOLEAN),
             'listPriceUSD' => !empty($_POST['listPriceUSD'][$i]) ? floatval($_POST['listPriceUSD'][$i]) : null
         ];
         

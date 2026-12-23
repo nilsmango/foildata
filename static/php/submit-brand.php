@@ -1,7 +1,8 @@
 <?php
+require_once '/usr/local/lib/foildata/image-upload.php';
 // Enable error reporting for debugging
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 // Allow cross-origin requests
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
@@ -20,6 +21,22 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['error' => 'Method Not Allowed']);
     exit();
 }
+// Reject malformed names before any file or community-data write.
+foreach (['name'] as $field) {
+    if (!isset($_POST[$field]) || !is_string($_POST[$field]) || trim($_POST[$field]) === '' || strlen($_POST[$field]) > 800) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Please enter a valid name.']);
+        exit;
+    }
+}
+foreach (['website', 'instagram', 'youtube'] as $field) {
+    if (isset($_POST[$field]) && (!is_string($_POST[$field]) || strlen($_POST[$field]) > 2048)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Please enter a valid link.']);
+        exit;
+    }
+}
+
 // Read existing brands
 $brands = [];
 if (file_exists($brandsFile)) {
@@ -33,24 +50,17 @@ $newBrand = [
     'instagram' => !empty($_POST['instagram']) ? $_POST['instagram'] : null,
     'youtube' => !empty($_POST['youtube']) ? $_POST['youtube'] : null
 ];
-// Handle file upload if present
-if (!empty($_FILES['logo']['tmp_name'])) {
-    $uploadDir = dirname($brandsFile) . '/images/brands/';
-    
-    // Create upload directory if it doesn't exist
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
-    }
-    $newBrand['logoFilename'] = basename($_FILES['logo']['name']);
-    $uploadPath = $uploadDir . $newBrand['logoFilename'];
-    
-    // Move uploaded file
-    if (!move_uploaded_file($_FILES['logo']['tmp_name'], $uploadPath)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Failed to upload logo']);
-        exit();
+// Validate contents and use a server-generated filename; never overwrite media.
+if (isset($_FILES['logo']) && (!is_array($_FILES['logo']) || ($_FILES['logo']['error'] ?? null) !== UPLOAD_ERR_NO_FILE)) {
+    try {
+        $newBrand['logoFilename'] = foildata_store_image($_FILES['logo'], __DIR__ . '/images/brands/');
+    } catch (RuntimeException $error) {
+        http_response_code(400);
+        echo json_encode(['error' => $error->getMessage()]);
+        exit;
     }
 }
+
 // Function to merge brand attributes
 function mergeBrandAttributes($existingBrand, $newBrand) {
     // Merge non-null attributes, prioritizing new brand's data

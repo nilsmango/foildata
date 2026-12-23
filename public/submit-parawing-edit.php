@@ -1,4 +1,5 @@
 <?php
+require_once '/usr/local/lib/foildata/image-upload.php';
 // Prevent direct access
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('HTTP/1.1 403 Forbidden');
@@ -17,34 +18,23 @@ if (!isset($editData['originalParawingName']) || !isset($editData['originalBrand
     exit;
 }
 
-// Handle file upload if there's an image
-if (isset($_FILES['imageFilename']) && $_FILES['imageFilename']['error'] === UPLOAD_ERR_OK) {
-    $uploadDir = 'images/parawings/';
-    $filename = basename($_FILES['imageFilename']['name']);
-    $uploadFile = $uploadDir . $filename;
-    
-    // Check if it's an image
-    $imageFileType = strtolower(pathinfo($uploadFile, PATHINFO_EXTENSION));
-    $check = getimagesize($_FILES['imageFilename']['tmp_name']);
-    if ($check === false) {
-        header('HTTP/1.1 400 Bad Request');
-        echo json_encode(['error' => 'File is not an image']);
-        exit;
+foreach (['originalParawingName','originalBrandName','parawingName','brandName'] as $field) {
+    if (!is_string($editData[$field]) || trim($editData[$field]) === '' || strlen($editData[$field]) > 800) {
+        http_response_code(400); echo json_encode(['error'=>'Invalid names.']); exit;
     }
-    
-    // Allow certain file formats
-    if ($imageFileType != "jpg" && $imageFileType != "png" && $imageFileType != "jpeg" && $imageFileType != "gif" && $imageFileType != "webp") {
-        header('HTTP/1.1 400 Bad Request');
-        echo json_encode(['error' => 'Sorry, only JPG, JPEG, PNG, GIF & WEBP files are allowed']);
-        exit;
-    }
-    
-    // Move the uploaded file
-    if (move_uploaded_file($_FILES['imageFilename']['tmp_name'], $uploadFile)) {
-        $editData['newImage'] = $filename;
-    } else {
-        header('HTTP/1.1 500 Internal Server Error');
-        echo json_encode(['error' => 'Failed to upload image']);
+}
+if (!is_array($editData['sizes']) || count($editData['sizes']) > 100 ||
+    (isset($editData['newImage']) && (!is_string($editData['newImage']) || strlen($editData['newImage']) > 255 || basename($editData['newImage']) !== $editData['newImage']))) {
+    http_response_code(400); echo json_encode(['error'=>'Invalid size or image fields.']); exit;
+}
+
+// Validate contents and use a server-generated filename; never overwrite media.
+if (isset($_FILES['imageFilename']) && (!is_array($_FILES['imageFilename']) || ($_FILES['imageFilename']['error'] ?? null) !== UPLOAD_ERR_NO_FILE)) {
+    try {
+        $editData['newImage'] = foildata_store_image($_FILES['imageFilename'], __DIR__ . '/images/parawings/');
+    } catch (RuntimeException $error) {
+        http_response_code(400);
+        echo json_encode(['error' => $error->getMessage()]);
         exit;
     }
 }
