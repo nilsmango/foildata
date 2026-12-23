@@ -97,6 +97,9 @@
     <loc>https://project7iii.com/foildata/map/akrogen</loc>
   </url>
   <url>
+    <loc>https://project7iii.com/foildata/map/akyaka</loc>
+  </url>
+  <url>
     <loc>https://project7iii.com/foildata/map/alcal-las-americas</loc>
   </url>
   <url>
@@ -113,6 +116,9 @@
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/balainen-nidau</loc>
+  </url>
+  <url>
+    <loc>https://project7iii.com/foildata/map/barcelona</loc>
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/barkenhafen-dock-510b3a</loc>
@@ -214,6 +220,9 @@
     <loc>https://project7iii.com/foildata/map/femm-ller</loc>
   </url>
   <url>
+    <loc>https://project7iii.com/foildata/map/fethiye</loc>
+  </url>
+  <url>
     <loc>https://project7iii.com/foildata/map/first-landing-state-park-virginia-beach</loc>
   </url>
   <url>
@@ -245,6 +254,9 @@
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/granadilla-de-abona-el-medano</loc>
+  </url>
+  <url>
+    <loc>https://project7iii.com/foildata/map/gunten-du-lac</loc>
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/hafen-riesbach-a7c179</loc>
@@ -289,6 +301,9 @@
     <loc>https://project7iii.com/foildata/map/kihei-maluaka</loc>
   </url>
   <url>
+    <loc>https://project7iii.com/foildata/map/knebel</loc>
+  </url>
+  <url>
     <loc>https://project7iii.com/foildata/map/l-abbaye-le-pont</loc>
   </url>
   <url>
@@ -316,6 +331,9 @@
     <loc>https://project7iii.com/foildata/map/lake-washington-sailing-club</loc>
   </url>
   <url>
+    <loc>https://project7iii.com/foildata/map/lakeview-wassersportschule-cannobio</loc>
+  </url>
+  <url>
     <loc>https://project7iii.com/foildata/map/langenargen-marina-am-bodensee-bregenz-hafen-bhf</loc>
   </url>
   <url>
@@ -341,6 +359,9 @@
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/marienhalde-b6f0f0</loc>
+  </url>
+  <url>
+    <loc>https://project7iii.com/foildata/map/mayarco</loc>
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/messick-point-poquoson</loc>
@@ -394,6 +415,9 @@
     <loc>https://project7iii.com/foildata/map/passeig-de-colom-la-pobla-de-farnals</loc>
   </url>
   <url>
+    <loc>https://project7iii.com/foildata/map/patara</loc>
+  </url>
+  <url>
     <loc>https://project7iii.com/foildata/map/pier-11</loc>
   </url>
   <url>
@@ -424,6 +448,9 @@
     <loc>https://project7iii.com/foildata/map/quai-theophile-cornu-agde</loc>
   </url>
   <url>
+    <loc>https://project7iii.com/foildata/map/roetiquai-solothurn</loc>
+  </url>
+  <url>
     <loc>https://project7iii.com/foildata/map/rolle-geneve</loc>
   </url>
   <url>
@@ -440,6 +467,9 @@
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/sandhamn-surf-school</loc>
+  </url>
+  <url>
+    <loc>https://project7iii.com/foildata/map/sarigerme</loc>
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/schiffanlegestelle-la-tene-9cd6d2</loc>
@@ -467,6 +497,12 @@
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/sqy</loc>
+  </url>
+  <url>
+    <loc>https://project7iii.com/foildata/map/st-barbe</loc>
+  </url>
+  <url>
+    <loc>https://project7iii.com/foildata/map/st-moritz</loc>
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/steg-faellanden-a7a293</loc>
@@ -514,7 +550,13 @@
     <loc>https://project7iii.com/foildata/map/vista-park</loc>
   </url>
   <url>
+    <loc>https://project7iii.com/foildata/map/weisser-see</loc>
+  </url>
+  <url>
     <loc>https://project7iii.com/foildata/map/west-coast-downwind-run</loc>
+  </url>
+  <url>
+    <loc>https://project7iii.com/foildata/map/westwind-syd</loc>
   </url>
   <url>
     <loc>https://project7iii.com/foildata/map/windspot-laguito-cartagena-2</loc>
